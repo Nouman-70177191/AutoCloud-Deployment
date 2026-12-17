@@ -1,3 +1,4 @@
+
 function showVersion() {
     const version = document.getElementById("version").textContent;
 
