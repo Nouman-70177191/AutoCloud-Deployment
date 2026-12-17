@@ -1,10 +1,8 @@
 # AutoCloud Deployment
 
-A simple static website deployment project using GitHub Actions and Vercel.
+A static HTML, CSS and JavaScript website demonstrating Continuous Integration (CI) with GitHub Actions and Continuous Deployment (CD) to Vercel.
 
 ## Project structure
-
-Place your website files in the repository root:
 
 ```text
 .
@@ -17,41 +15,42 @@ Place your website files in the repository root:
         └── deploy-vercel.yml
 ```
 
-The repository was initially empty when the workflows were added. Add your own `index.html`, CSS and JavaScript files before expecting CI validation or deployment to succeed.
+## How the CI/CD pipeline works
 
-## GitHub Actions
+1. Edit the website locally and push changes to the `main` branch.
+2. **CI** starts automatically. It checks that `index.html` exists and validates JavaScript syntax.
+3. **CD** waits for the CI workflow to complete successfully on `main`.
+4. If the Vercel credentials are configured, CD pulls the Vercel project settings, builds the production site and deploys it.
+5. If CI fails, the deployment workflow does not deploy that commit.
 
-### Continuous Integration (CI)
+The CI workflow also runs for pull requests targeting `main`; production deployment is only triggered after a successful CI run on `main`.
 
-`.github/workflows/ci.yml` runs on pushes and pull requests targeting `main`. It checks that `index.html` exists and validates the syntax of JavaScript files with Node.js.
+## One-time Vercel setup
 
-### Continuous Deployment (CD)
+1. Sign in to Vercel and create a project by importing this GitHub repository, or select the Vercel project you want to use.
+2. Make sure the project root directory is the repository root. This is a plain static HTML/CSS/JavaScript site; no framework build command is required.
+3. Get the Vercel access token, team/account ID (org ID), and project ID.
+4. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**.
+5. Add these repository secrets using the exact names below:
 
-`.github/workflows/deploy-vercel.yml` runs on pushes to `main` and can also be started manually from the Actions tab. It builds and deploys the site to Vercel using the Vercel CLI.
-
-## Configure Vercel secrets
-
-1. Create or import a project in Vercel and connect it to this GitHub repository (or use the same Vercel project you already created).
-2. In Vercel, obtain the project ID and team/account (org) ID. Create a Vercel access token.
-3. Open this GitHub repository and go to **Settings → Secrets and variables → Actions → New repository secret**.
-4. Add these three secrets exactly:
-
-| Secret name | Value |
+| Secret | Value |
 |---|---|
-| `VERCEL_TOKEN` | Your Vercel access token |
-| `VERCEL_ORG_ID` | Your Vercel team/account ID |
-| `VERCEL_PROJECT_ID` | Your Vercel project ID |
+| `VERCEL_TOKEN` | Vercel access token |
+| `VERCEL_ORG_ID` | Vercel team/account ID |
+| `VERCEL_PROJECT_ID` | Vercel project ID |
 
-Do not commit these values to source files or share them in chat.
-
-If these secrets are not configured, the deployment workflow safely skips the deployment step and reports a warning. Configure all three to enable deployment.
+Never commit these values to the repository or share them in chat. If a secret is missing or incorrect, the deployment job will fail and show an error so it can be fixed.
 
 ## Run locally
 
-Open `index.html` in a browser, or use the VS Code Live Server extension for a local development server.
+Open `index.html` in a browser, or use the VS Code Live Server extension.
+
+## Check workflow status
+
+Open the repository's **Actions** tab to see CI and CD runs, job logs, and any errors.
 
 ## Notes
 
-- The workflows target the `main` branch.
-- CI checks basic file presence and JavaScript syntax; it does not replace browser testing or accessibility, responsive-design, and visual checks.
-- For a plain HTML/CSS/JavaScript site, Vercel can serve the project as a static site. Ensure the Vercel project's root directory and framework/build settings match your project.
+- Both workflows use the `main` branch.
+- CI checks the entry-point file and JavaScript syntax; it does not replace browser testing or full visual, accessibility, or responsive testing.
+- Production deployment requires a valid Vercel project and all three GitHub Actions secrets.
