@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CloudDeploy | Automated Depoyment Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+      <a class="logo" href="#">My Cloud<span>Deploy.</span></a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#features">Constraints</a>
+            <a href="#pipeline">Pipeline</a>
+        </div>
+        <span class="status"><i></i> System Online</span>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="tag">MY CLOUD COMPUTING PROJECT</div>
+                    <h1>Build. Push.<br><span>Auto Deploy.</span></h1>
+                <p>
+                    We have Experience to automated website deployment
+                    with GitHub, Vercel Cloud and CI/CD.
+                    From source code to the cloud, seamlessly.
+                </p>
+
+                <div class="buttons">
+                    <a href="#pipeline" class="btn">Explore Pipeline &rarr;</a>
+                    <button class="btn-outline" onclick="showVersion()">
+                        Check Version
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <span>Deployment Overview</span>
+                    <span class="dots">● ● ●</span>
+                </div>
+
+                <div class="version-box">
+                    <small>APPLICATION VERSION</small>
+                    <h2 id="version">v7.0.0</h2>
+                    <span class="green">● Successfully Deployed</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Cloud Provider</span>
+                    <strong>Vercel</strong>
+                </div>
+                <div class="info-row">
+                    <span>Source Control</span>
+                    <strong>GitHub</strong>
+                </div>
+                <div class="info-row">
+                    <span>Branch</span>
+                    <strong>main</strong>
+                </div>
+                <div class="info-row">
+                    <span>Deployment Method</span>
+                    <strong>CI/CD</strong>
+                </div>
+                <div id="versionMessage"></div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="section-heading">
+                <small>OUR TECHNOLOGY</small>
+                <h2>Powered by the Cloud.</h2>
+                <p>Simple, efficient and automated deployment.</p>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <div class="number">01</div>
+                    <h3>GitHub Integration</h3>
+                    <p>Manage source code and track every change using Git version control.</p>
+                </article>
+
+                <article class="card">
+                    <div class="number">02</div>
+                    <h3>Vercel Cloud Hosting</h3>
+                    <p>Host the application on Amazon Web Services with cloud infrastructure.</p>
+                </article>
+
+                <article class="card">
+                    <div class="number">03</div>
+                    <h3>CI/CD Automation</h3>
+                    <p>We have experince sajkjdfkjskdfkskjfdlajdkjkasAutomatically build and deploy updates whenever new code is pushed.on vercel</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="pipeline">
+            <div class="section-heading">
+                <small>DEPLOYMENT WORKFLOW</small>
+                <h2>From Code to Cloud.</h2>
+            </div>
+
+            <div class="pipeline">
+                <div class="stage">
+                    <small>STEP 01</small>
+                    <h3>VS Code</h3>
+                    <p>Write Code</p>
+                </div>
+
+                <span class="arrow">&rarr;</span>
+
+                <div class="stage">
+                    <small>STEP 02</small>
+                    <h3>GitHub</h3>
+                    <p>Commit & Push</p>
+                </div>
+
+                <span class="arrow">&rarr;</span>
+
+                <div class="stage">
+                    <small>STEP 03</small>
+                    <h3>Vercel Amplify</h3>
+                    <p>Build & Deploy</p>
+                </div>
+
+                <span class="arrow">&rarr;</span>
+
+                <div class="stage">
+                    <small>STEP 04</small>
+                    <h3>Website</h3>
+                    <p>Live Update</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">Cloud<span>Deploy.</span></div>
+        <p>Cloud Computing | University Project</p>
+        <p>Developed by Nouman Ali</p>
+        <small>&copy; <span id="year"></span> CloudDeploy.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
